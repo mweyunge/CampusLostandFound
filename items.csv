@@ -1,0 +1,26 @@
+id;type;name;category;description;building;room;detail;date;status;reporter;extra;receivedBy;returnedDate
+1;FOUND;Tumbler biru;BOTOL_WADAH;Tumbler stainless 750 ml warna biru;Area FMIPA;Lab Komputer 2;Di bawah meja dosen;2026-11-26;OPEN;L0125117;Pos Timur;;
+2;FOUND;Dompet hitam;DOMPET_UANG;Dompet kulit hitam, ada beberapa kartu;Perpustakaan UNS;Lantai 2;Meja baca nomor 14;2026-11-25;OPEN;L0125099;Pos Utara;;
+3;FOUND;Payung lipat abu-abu;LAINNYA;Payung lipat, salah satu rangka bengkok;Area Teknik;Gedung 1;Di belakang pintu;2026-11-24;OPEN;L0125137;Pos Selatan;;
+4;FOUND;Earphone wireless putih;ELEKTRONIK;Case putih, ada goresan kecil;Area FMIPA;Gedung B;Di jendela;2026-11-23;OPEN;L0125117;Pos Timur;;
+5;FOUND;Kalkulator Casio;ALAT_TULIS;Casio fx-991, ada stiker di belakang;Area Teknik;Ruang 205;Di laci meja;2026-11-19;OPEN;L0125099;Pos Selatan;;
+6;FOUND;Flashdisk 32GB;ELEKTRONIK;Warna merah, ada gantungan kecil;UPT TIK;Lab 1;Di samping komputer;2026-11-25;OPEN;L0125137;Pos Utara;;
+7;FOUND;Jaket almamater;PAKAIAN_TAS;Almamater ukuran M, ada pin di kerah;Area FKIP;Gedung D;Di kursi lobi;2026-11-22;OPEN;L0125117;Pos Satpam Gerbang Belakang;;
+8;FOUND;Kunci kos;KUNCI;Dua kunci dengan gantungan boneka;Area Fisip;Gedung 2;Di depan toilet;2026-11-21;OPEN;L0125099;Pos Barat;;
+9;FOUND;Botol minum hijau;BOTOL_WADAH;Botol plastik hijau, tutup retak;GOR UNS;Lapangan voli;Di tribun;2026-11-24;OPEN;L0125137;Pos Timur;;
+10;FOUND;Buku Kalkulus;ALAT_TULIS;Ada nama di halaman pertama;Area FEB;Ruang 3.1;Di meja belakang;2026-11-15;OPEN;L0125117;Pos Barat;;
+11;FOUND;Charger HP;ELEKTRONIK;Kepala charger putih, kabel tipe C;Area Fatisda;Lab Jaringan;Di stopkontak;2026-11-26;RETURNED;L0125099;Pos Timur;L886122;2026-11-27
+12;FOUND;Topi hitam;PAKAIAN_TAS;Topi baseball hitam polos;Stadion UNS;Tribun timur;;2026-11-18;OPEN;L0125137;Pos Timur;;
+13;FOUND;Kartu Tanda Mahasiswa (KTM);KARTU_DOKUMEN;KTM UNS atas nama Sinta, prodi Akuntansi;Masjid Nurul Huda;Teras depan;Dekat rak sepatu;2026-11-17;OPEN;L0125117;Pos Satpam Gerbang Belakang;;
+14;FOUND;Jaket hoodie navy;PAKAIAN_TAS;Hoodie navy ukuran L;Student Center;Lantai 1;Di kursi dekat tangga;2026-11-12;OPEN;L0125137;Pos Satpam Gerbang Belakang;;
+15;LOST;Kunci motor Honda;KUNCI;Gantungan kunci warna merah;Area Teknik;Parkiran motor;Sekitar baris C;2026-11-26;OPEN;L0125137;;;
+16;LOST;Charger laptop Lenovo;ELEKTRONIK;Charger 65W, kabel agak kusut;Perpustakaan UNS;Lantai 3;Ruang diskusi 2;2026-11-25;OPEN;L0125117;;;
+17;LOST;Buku catatan Metode Numerik;ALAT_TULIS;Sampul hijau;Area FMIPA;Ruang 201;;2026-11-22;OPEN;L0125099;;;
+18;LOST;Jam tangan hitam;AKSESORIS;Jam digital, tali karet hitam;GOR UNS;Lapangan basket;Tribun sisi timur;2026-11-18;RETURNED;L0125137;;L0125137;2026-11-20
+19;LOST;Dompet coklat;DOMPET_UANG;Dompet lipat coklat;Perpustakaan UNS;Lantai 1;Area loker;2026-11-23;OPEN;L0125099;;;
+20;LOST;HP Android;ELEKTRONIK;Casing bening, ada stiker kucing;Area FMIPA;Kantin;;2026-11-24;FOUND;L0125117;Pos Utara;;
+21;LOST;Tas laptop hitam;PAKAIAN_TAS;Tas ransel hitam;Area Teknik;Gedung 3;Selasar;2026-11-07;OPEN;L0125137;;;
+22;LOST;Kacamata;AKSESORIS;Bingkai hitam, lensa minus;Area Fisip;Ruang kuliah 1;;2026-10-23;OPEN;L0125099;;;
+23;LOST;Binder bening;ALAT_TULIS;banyak stiker di cover nya;Area Pascasarjana;1302;di atas meja;2026-11-27;FOUND;L0125117;Pos Selatan;;
+24;LOST;Buku Komik;ALAT_TULIS;judul AI DATA CENTRE;Area Fatisda;B405;di kelas itu;2026-11-27;OPEN;L0125117;;;
+25;FOUND;Buku ai data centre;ALAT_TULIS;;Area Fatisda;;;2026-11-27;RETURNED;L0125117;Pos Satpam Gerbang Belakang;L0125118;2026-11-27
