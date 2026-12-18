@@ -141,53 +141,103 @@ public class ReportPanel extends JPanel {
         if (gedung != null) cbPost.setSelectedItem(peta.cariPosTerdekat(gedung.toString()));
     }
 
-    private void save() {
-        String name = txtName.getText().trim();
-        Object buildingObj = cbBuilding.getEditor().getItem();
-        String building = buildingObj == null ? "" : buildingObj.toString().trim();
+private void save() {
+    String name = txtName.getText().trim();
 
-        // ---------- Validasi ----------
-        if (name.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Nama barang wajib diisi.", "Data belum lengkap",
+    Object buildingObj = cbBuilding.getEditor().getItem();
+    String building = buildingObj == null ? "" : buildingObj.toString().trim();
+
+    if (name.isEmpty()) {
+        JOptionPane.showMessageDialog(this,
+                "Nama barang wajib diisi.",
+                "Data belum lengkap",
+                JOptionPane.WARNING_MESSAGE);
+        txtName.requestFocus();
+        return;
+    }
+
+    if (building.isEmpty()) {
+        JOptionPane.showMessageDialog(this,
+                "Gedung wajib diisi.",
+                "Data belum lengkap",
+                JOptionPane.WARNING_MESSAGE);
+        cbBuilding.requestFocus();
+        return;
+    }
+
+    if (!isLost) {
+        Object postObj = cbPost.getSelectedItem();
+        if (postObj == null || postObj.toString().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Lokasi pengambilan wajib dipilih.",
+                    "Data belum lengkap",
                     JOptionPane.WARNING_MESSAGE);
-            txtName.requestFocus();
+            cbPost.requestFocus();
             return;
         }
-        if (building.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Gedung wajib diisi.", "Data belum lengkap",
-                    JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-        LocalDate date = ((Date) spDate.getValue()).toInstant()
-                .atZone(ZoneId.systemDefault()).toLocalDate();
-        if (date.isAfter(LocalDate.now())) {
-            JOptionPane.showMessageDialog(this, "Tanggal tidak boleh melebihi hari ini.", "Tanggal salah",
-                    JOptionPane.WARNING_MESSAGE);
-            return;
-        }
+    }
 
-        // ---------- Membuat objek sesuai jenis laporan ----------
-        Category category = (Category) cbCategory.getSelectedItem();
-        Location location = new Location(building, txtRoom.getText().trim(), txtDetail.getText().trim());
-        String desc = txtDesc.getText().trim();
+    LocalDate date = ((Date) spDate.getValue()).toInstant()
+            .atZone(ZoneId.systemDefault()).toLocalDate();
 
+    if (date.isAfter(LocalDate.now())) {
+        JOptionPane.showMessageDialog(this,
+                "Tanggal tidak boleh melebihi hari ini.",
+                "Tanggal salah",
+                JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    Category category = (Category) cbCategory.getSelectedItem();
+    Location location = new Location(
+            building,
+            txtRoom.getText().trim(),
+            txtDetail.getText().trim()
+    );
+
+    String desc = txtDesc.getText().trim();
+
+    try {
         Item item;
-        if (isLost) {
-            item = new LostItem(0, name, category, desc, location, date, ItemStatus.OPEN, user.getUsername());
-        } else {
-            String post = (String) cbPost.getSelectedItem();
-            item = new FoundItem(0, name, category, desc, location, date, ItemStatus.OPEN, user.getUsername(), post);
-        }
-        data.addItem(item);   // ID dibuat otomatis + langsung disimpan ke CSV
 
-        String msg = "Laporan berhasil disimpan!\nKode barang: " + item.getCode();
+        if (isLost) {
+            item = new LostItem(
+                    0, name, category, desc, location, date,
+                    ItemStatus.OPEN, user.getUsername()
+            );
+        } else {
+            String post = cbPost.getSelectedItem().toString();
+
+            item = new FoundItem(
+                    0, name, category, desc, location, date,
+                    ItemStatus.OPEN, user.getUsername(), post
+            );
+        }
+
+        data.addItem(item);
+
+        String msg = "Laporan berhasil disimpan!\nKode barang: "
+                + item.getCode();
+
         if (!isLost) {
-            msg += "\n\nTuliskan kode ini pada kertas, tempelkan ke barang,\nlalu serahkan ke: "
+            msg += "\n\nTuliskan kode ini pada kertas, tempelkan ke barang,\n"
+                    + "lalu serahkan ke: "
                     + ((FoundItem) item).getStoredAt();
         }
-        JOptionPane.showMessageDialog(this, msg, "Berhasil", JOptionPane.INFORMATION_MESSAGE);
+
+        JOptionPane.showMessageDialog(this, msg,
+                "Berhasil", JOptionPane.INFORMATION_MESSAGE);
+
         resetForm();
+
+    } catch (RuntimeException ex) {
+        JOptionPane.showMessageDialog(this,
+                "Gagal menyimpan laporan. Silakan coba lagi.\n"
+                        + ex.getMessage(),
+                "Kesalahan",
+                JOptionPane.ERROR_MESSAGE);
     }
+}
 
     private void resetForm() {
         txtName.setText("");
