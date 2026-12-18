@@ -20,7 +20,7 @@ public abstract class Account {
     }
 
     public boolean checkPassword(String input) {
-        return password.equals(input);
+        return password != null && password.equals(input);
     }
 
     public String getUsername() { return username; }
